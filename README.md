@@ -4,6 +4,24 @@ Widget Pomodoro timer melayang ala **Dynamic Island** untuk Windows.
 Dibuat dengan Tauri 2 (WebView2 bawaan Windows): jendela transparan, tanpa bingkai,
 selalu di atas, dan menempel di tengah-atas layar. Tema minimalis hitam-putih.
 
+## Tampilan
+
+**Mode ringkas** - saat kursor tidak di atas pill:
+
+![Mode ringkas](docs/ui-compact.png)
+
+**Sesi fokus** - kontrol lengkap muncul saat hover:
+
+![Sesi fokus](docs/ui-focus.png)
+
+**Sesi istirahat** - pill melebar dan warna dibalik:
+
+![Sesi istirahat](docs/ui-break.png)
+
+**Dashboard statistik** - tombol <code>&#9646;&#9646;&#9646;</code>:
+
+![Dashboard statistik](docs/ui-stats.png)
+
 ## Fitur
 - Pill melayang di tengah-atas layar (selalu di atas aplikasi lain).
 - Klik-tembus: area transparan di sekitar pill tidak menghalangi aplikasi di belakang.
