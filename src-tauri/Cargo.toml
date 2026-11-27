@@ -1,0 +1,20 @@
+[package]
+name = "pomodoro-island"
+version = "1.0.0"
+description = "Widget Pomodoro timer melayang ala Dynamic Island untuk Windows"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-notification = "2"
+tauri-plugin-single-instance = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
