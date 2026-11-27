@@ -1,0 +1,293 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ---------- Tema minimalis hitam-putih (fokus = hitam, istirahat = putih) ---------- */
+:root {
+  --pill-bg: #000;
+  --pill-edge: rgba(255, 255, 255, 0.12);
+  --accent: #fff;
+  --accent-deep: rgba(255, 255, 255, 0.6);
+  --accent-soft: rgba(255, 255, 255, 0.15);
+  --on-accent: #000;
+  --text: #fff;
+  --text-dim: rgba(255, 255, 255, 0.5);
+  --ring-track: rgba(255, 255, 255, 0.18);
+  --tint: rgba(255, 255, 255, 0.1);
+  --tint-strong: rgba(255, 255, 255, 0.2);
+  --eye: #000;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Segoe UI", "Nunito", -apple-system, system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+#stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 10px;
+  pointer-events: none;
+}
+
+/* ---------- PILL / ISLAND ---------- */
+#island {
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 350px;
+  max-width: 350px;
+  height: 60px;
+  padding: 0 12px 0 10px;
+  background: var(--pill-bg);
+  border-radius: 34px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35),
+              inset 0 0 0 1px var(--pill-edge);
+  color: var(--text);
+  transition: max-width .45s cubic-bezier(.2,.9,.25,1.25),
+              min-width .45s cubic-bezier(.2,.9,.25,1.25),
+              height .45s cubic-bezier(.2,.9,.25,1.25),
+              border-radius .45s ease,
+              background .5s ease,
+              color .5s ease;
+  overflow: hidden;
+}
+
+/* Saat istirahat: island melebar & warna dibalik jadi putih (efek "expand") */
+#island.phase-short,
+#island.phase-long {
+  --pill-bg: #fff;
+  --pill-edge: rgba(0, 0, 0, 0.12);
+  --accent: #000;
+  --accent-deep: rgba(0, 0, 0, 0.55);
+  --accent-soft: rgba(0, 0, 0, 0.15);
+  --on-accent: #fff;
+  --text: #000;
+  --text-dim: rgba(0, 0, 0, 0.45);
+  --ring-track: rgba(0, 0, 0, 0.14);
+  --tint: rgba(0, 0, 0, 0.07);
+  --tint-strong: rgba(0, 0, 0, 0.14);
+  --eye: #fff;
+  min-width: 390px;
+  max-width: 390px;
+  height: 64px;
+}
+
+/* Panel pengaturan / statistik terbuka */
+#island.settings-open,
+#island.stats-open {
+  min-width: 340px;
+  max-width: 340px;
+  height: 202px;
+  border-radius: 24px;
+  align-items: flex-start;
+  padding: 16px 18px;
+}
+#island.stats-open { height: 232px; } /* tinggi = isi + padding 16px; cek ulang bila isi panel berubah */
+
+/* Mode ringkas ala Dynamic Island: saat tidak di-hover, hanya maskot + waktu */
+#island.compact {
+  min-width: 98px;
+  max-width: 98px;
+  height: 36px;
+  gap: 8px;
+  padding: 0 12px 0 5px;
+}
+#island.compact .ring { width: 26px; height: 26px; }
+#island.compact .yolk svg { width: 15px; height: 15px; }
+/* angka Segoe UI duduk ~1px di bawah tengah kotak barisnya; geser agar sejajar maskot */
+#island.compact .time { font-size: 16px; transform: translateY(-1px); }
+#island.compact .label { max-height: 0; opacity: 0; }
+#island.compact .dots { height: 0; margin-top: 0; opacity: 0; }
+#island.compact .controls { max-width: 0; margin-left: -8px; opacity: 0; overflow: hidden; pointer-events: none; } /* -8px: batalkan gap flex */
+
+/* ---------- CINCIN + MASKOT TELUR ---------- */
+.ring {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  transition: width .45s ease, height .45s ease;
+}
+.ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.yolk svg { width: 22px; height: 22px; transition: width .45s ease, height .45s ease; }
+.ring-bg { fill: none; stroke: var(--ring-track); stroke-width: 3; }
+.ring-fg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 94.25;            /* 2*pi*15 */
+  stroke-dashoffset: 94.25;
+  transition: stroke-dashoffset .3s linear, stroke .5s ease;
+}
+.yolk {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.yolk-body {
+  fill: var(--accent);
+  transition: fill .5s ease;
+}
+.eye, .mouth {
+  fill: none;
+  stroke: var(--eye);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+.cheek { fill: var(--eye); opacity: .25; }
+#island[data-state="running"] .yolk { animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(1.5px) rotate(-3deg); }
+}
+
+/* ---------- TENGAH: label + waktu ---------- */
+.center {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.label {
+  max-height: 16px;
+  transition: max-height .4s ease, opacity .25s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+.time {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .5px;
+  color: var(--text);
+  transition: font-size .45s ease, transform .45s ease;
+}
+.dots { display: flex; gap: 3px; margin-top: 3px; height: 5px; transition: height .4s ease, margin .4s ease, opacity .25s ease; }
+.dots i {
+  flex: 0 0 auto;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--tint-strong);
+  transition: background .3s ease;
+}
+.dots i.done { background: var(--accent-deep); }
+
+#island.settings-open .center,
+#island.settings-open .ring,
+#island.settings-open .controls,
+#island.settings-open .dots,
+#island.stats-open .center,
+#island.stats-open .ring,
+#island.stats-open .controls { display: none; }
+
+/* ---------- KONTROL ---------- */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 210px;
+  transition: max-width .45s ease, margin .45s ease, opacity .3s ease;
+}
+.btn {
+  flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px;
+  border: none; border-radius: 50%;
+  background: var(--tint);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .2s ease, transform .1s ease;
+}
+.btn:hover { background: var(--tint-strong); }
+.btn:active { transform: scale(0.9); }
+.btn.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  width: 34px; height: 34px;
+  font-size: 14px;
+  box-shadow: 0 2px 10px var(--accent-soft);
+}
+.btn.primary:hover { filter: brightness(1.05); background: var(--accent); }
+.btn.ghost { font-size: 15px; color: var(--text-dim); }
+.btn.ghost:hover { color: var(--text); }
+
+
+/* ---------- PENGATURAN ---------- */
+.settings {
+  display: none;
+  width: 100%;
+}
+#island.settings-open #settings,
+#island.stats-open #stats { display: block; }
+
+/* ---------- DASHBOARD STATISTIK ---------- */
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat {
+  background: var(--tint);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.stat b { display: block; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 11px; color: var(--text-dim); font-weight: 600; }
+.settings-title {
+  font-size: 12px; font-weight: 700; color: var(--accent-deep);
+  text-transform: uppercase; letter-spacing: .4px; margin-bottom: 10px;
+}
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.field { display: flex; flex-direction: column; gap: 3px; }
+.field span { white-space: nowrap; font-size: 11px; color: var(--text-dim); font-weight: 600; }
+.field input {
+  width: 100%;
+  background: var(--tint);
+  border: 1px solid var(--tint-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 10px;
+  outline: none;
+}
+.field input:focus { border-color: var(--accent); background: var(--pill-bg); }
+.settings-actions {
+  display: flex; align-items: center; gap: 8px; margin-top: 16px;
+}
+.btn-text.btn-quit { margin-right: auto; padding-left: 0; }
+.btn-text {
+  background: transparent; border: none; color: var(--text-dim);
+  font-size: 12px; font-weight: 600; cursor: pointer; padding: 6px 10px;
+}
+.btn-text:hover { color: var(--text); }
+.btn-save {
+  background: var(--accent); border: none; color: var(--on-accent);
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  padding: 6px 18px; border-radius: 8px;
+}
+.btn-save:hover { filter: brightness(1.05); }
+
+/* kedip halus saat sesi selesai */
+#island.flash { animation: flash .5s ease 2; }
+@keyframes flash {
+  0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+  50% { box-shadow: 0 0 34px var(--accent); }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pomodoro Island</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="stage">
+    <div id="island" class="phase-focus compact" data-state="idle">
+      <!-- Cincin progress + maskot telur mengantuk -->
+      <div class="ring">
+        <svg class="ring-svg" viewBox="0 0 40 40" width="40" height="40">
+          <circle class="ring-bg" cx="20" cy="20" r="15" />
+          <circle class="ring-fg" cx="20" cy="20" r="15" />
+        </svg>
+        <span class="yolk" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <ellipse class="yolk-body" cx="12" cy="13" rx="8.6" ry="7" />
+            <path class="eye" d="M7.4 12.2 Q9 14 10.6 12.2" />
+            <path class="eye" d="M13.4 12.2 Q15 14 16.6 12.2" />
+            <path class="mouth" d="M10.6 15.4 Q12 16.4 13.4 15.4" />
+            <circle class="cheek" cx="8" cy="15" r="1.1" />
+            <circle class="cheek" cx="16" cy="15" r="1.1" />
+          </svg>
+        </span>
+      </div>
+
+      <!-- Label + waktu -->
+      <div class="center">
+        <div class="label" id="label">Fokus</div>
+        <div class="time" id="time">25:00</div>
+        <div class="dots" id="dots"></div>
+      </div>
+
+      <!-- Kontrol -->
+      <div class="controls">
+        <button class="btn primary" id="toggle" title="Mulai / Jeda">
+          <span id="toggle-icon">&#9654;</span>
+        </button>
+        <button class="btn ghost" id="reset" title="Reset">&#8635;</button>
+        <button class="btn ghost" id="skip" title="Lewati sesi">&#9197;</button>
+        <button class="btn ghost" id="stats-btn" title="Statistik">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <rect x="2" y="8" width="3" height="6" rx="1" /><rect x="6.5" y="4" width="3" height="10" rx="1" /><rect x="11" y="6" width="3" height="8" rx="1" />
+          </svg>
+        </button>
+        <button class="btn ghost" id="gear" title="Pengaturan">&#9881;</button>
+      </div>
+
+      <!-- Dashboard statistik -->
+      <div class="settings" id="stats">
+        <div class="settings-title">Statistik</div>
+        <div class="stats-grid">
+          <div class="stat"><b id="st-today">0 mnt</b><span>Fokus hari ini</span></div>
+          <div class="stat"><b id="st-sessions">0</b><span>Sesi hari ini</span></div>
+          <div class="stat"><b id="st-streak">0 hari</b><span>Streak · terbaik <span id="st-best">0</span></span></div>
+          <div class="stat"><b id="st-total">0 mnt</b><span id="st-total-sub">Total · 0 sesi</span></div>
+        </div>
+        <div class="settings-actions">
+          <button class="btn-save" id="stats-close" style="margin-left:auto">Tutup</button>
+        </div>
+      </div>
+
+      <!-- Panel pengaturan -->
+      <div class="settings" id="settings">
+        <div class="settings-title">Pengaturan Durasi (menit)</div>
+        <div class="settings-grid">
+          <label class="field">
+            <span>Fokus</span>
+            <input type="number" id="in-focus" min="1" max="180" />
+          </label>
+          <label class="field">
+            <span>Istirahat pendek</span>
+            <input type="number" id="in-short" min="1" max="60" />
+          </label>
+          <label class="field">
+            <span>Istirahat panjang</span>
+            <input type="number" id="in-long" min="1" max="120" />
+          </label>
+          <label class="field">
+            <span>Panjang tiap (sesi)</span>
+            <input type="number" id="in-interval" min="1" max="12" />
+          </label>
+        </div>
+        <div class="settings-actions">
+          <button class="btn-text btn-quit" id="close" title="Tutup aplikasi">Keluar</button>
+          <button class="btn-text" id="cancel">Batal</button>
+          <button class="btn-save" id="save">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
