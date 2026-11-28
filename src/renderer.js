@@ -303,18 +303,78 @@ window.addEventListener("mousemove", (e) => { if (!win) hoverAt(e.clientX, e.cli
 // jadi posisi kursor global dipolling lalu dikonversi ke koordinat halaman.
 if (win) {
   setInterval(async () => {
+    let w;
     try {
-      const [c, w] = await Promise.all([tauri.window.cursorPosition(), win.outerPosition()]);
+      const [c, pos] = await Promise.all([tauri.window.cursorPosition(), win.outerPosition()]);
+      w = pos;
       const dpr = window.devicePixelRatio || 1;
       hoverAt((c.x - w.x) / dpr, (c.y - w.y) / dpr);
-    } catch (e) {}
+    } catch (e) {
+      // Jangan biarkan status hover membeku: tanpa ini pill terkunci memanjang
+      // kalau satu polling gagal tepat setelah digeser.
+      hoverAt(-1, -1);
+      return;
+    }
+    watchDragEnd(w);
   }, 80);
 }
 
 // Geser pill (pengganti -webkit-app-region: drag yang tidak ada di Tauri)
 island.addEventListener("mousedown", (e) => {
-  if (win && e.button === 0 && !e.target.closest("button, input, .settings")) win.startDragging();
+  if (win && e.button === 0 && !e.target.closest("button, input, .settings")) {
+    dragging = true;
+    win.startDragging();
+  }
 });
+
+// ======================= Tempel ke tepi layar =======================
+// Ukuran pill saat ringkas; lihat "#island.compact" di styles.css.
+// Pill selalu di tengah jendela, jadi letaknya bisa dihitung tanpa mengukur DOM.
+const COMPACT_W = 98, COMPACT_H = 36, PAD_TOP = 10;
+const EDGE = 8;   // jarak akhir pill ke tepi layar (px CSS)
+const SNAP = 56;  // sedekat apa pill harus digeser agar menempel (px CSS)
+
+// Kurung posisi pill ke dalam area kerja, lalu tarik ke tepi terdekat bila sudah dekat.
+// Murni aritmetika: semua satuan piksel fisik kecuali EDGE/SNAP yang dikali dpr.
+function snapPos(left, top, cw, ch, area, dpr) {
+  const [ax, ay, aw, ah] = area;
+  const edge = EDGE * dpr, snap = SNAP * dpr;
+  const minX = ax + edge, maxX = ax + aw - cw - edge;
+  const minY = ay + edge, maxY = ay + ah - ch - edge;
+  left = Math.min(Math.max(left, minX), maxX);
+  top = Math.min(Math.max(top, minY), maxY);
+  if (left - minX < snap) left = minX;
+  else if (maxX - left < snap) left = maxX;
+  if (top - minY < snap) top = minY;
+  else if (maxY - top < snap) top = maxY;
+  return { left, top };
+}
+
+async function snapToEdge() {
+  try {
+    const area = await tauri.core.invoke("work_area");
+    if (!area) return;
+    const [pos, size] = await Promise.all([win.outerPosition(), win.outerSize()]);
+    const dpr = window.devicePixelRatio || 1;
+    const cw = COMPACT_W * dpr, ch = COMPACT_H * dpr;
+    const offX = (size.width - cw) / 2, offY = PAD_TOP * dpr; // pill relatif jendela
+    const p = snapPos(pos.x + offX, pos.y + offY, cw, ch, area, dpr);
+    await win.setPosition(new tauri.window.PhysicalPosition(
+      Math.round(p.left - offX),
+      Math.round(p.top - offY)
+    ));
+  } catch (e) {}
+}
+
+// Windows tidak memberi tahu kapan drag selesai, jadi dianggap selesai saat
+// posisi jendela berhenti berubah selama 5 polling (~400 ms).
+let dragging = false, lastPos = "", stillFor = 0;
+function watchDragEnd(w) {
+  if (!dragging) return;
+  const key = w.x + "," + w.y;
+  if (key !== lastPos) { lastPos = key; stillFor = 0; return; }
+  if (++stillFor >= 5) { dragging = false; stillFor = 0; snapToEdge(); }
+}
 
 // ======================= Event =======================
 toggleBtn.addEventListener("click", toggle);
