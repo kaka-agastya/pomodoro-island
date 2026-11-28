@@ -6,7 +6,13 @@ use tauri_plugin_notification::NotificationExt;
 /// Area kerja monitor tempat jendela berada (tanpa taskbar), dalam piksel fisik.
 #[tauri::command]
 fn work_area(win: tauri::Window) -> Option<(i32, i32, u32, u32)> {
-    let m = win.current_monitor().ok().flatten()?;
+    // Jendela yang terlanjur jauh di luar layar bisa tidak punya monitor;
+    // jatuh ke monitor utama supaya pill masih bisa ditarik pulang.
+    let m = win
+        .current_monitor()
+        .ok()
+        .flatten()
+        .or_else(|| win.primary_monitor().ok().flatten())?;
     let a = m.work_area();
     Some((a.position.x, a.position.y, a.size.width, a.size.height))
 }

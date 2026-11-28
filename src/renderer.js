@@ -359,9 +359,12 @@ async function snapToEdge() {
     document.body.classList.toggle("dock-right", d.dockX === "right");
     document.body.classList.toggle("dock-bottom", d.dockY === "bottom");
     if (d.x !== pos.x || d.y !== pos.y) {
-      await win.setPosition(new tauri.window.PhysicalPosition(Math.round(d.x), Math.round(d.y)));
+      // PhysicalPosition ada di namespace "dpi", bukan "window"
+      await win.setPosition(new tauri.dpi.PhysicalPosition(Math.round(d.x), Math.round(d.y)));
     }
-  } catch (e) {}
+  } catch (e) {
+    console.error("snapToEdge gagal:", e); // tanpa ini kegagalan snap tidak terlihat sama sekali
+  }
 }
 
 // Windows tidak memberi tahu kapan drag selesai, jadi dianggap selesai saat
