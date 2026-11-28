@@ -29,12 +29,19 @@ html, body {
 
 #stage {
   width: 100%;
+  height: 100%;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding-top: 10px;
+  padding: 10px;
   pointer-events: none;
 }
+
+/* Saat pill menempel ke tepi layar: geser ke sisi itu dan biarkan melebar ke
+   arah dalam, supaya tidak pernah terpotong. Dipasang dari renderer.js. */
+body.dock-left  #stage { justify-content: flex-start; }
+body.dock-right #stage { justify-content: flex-end; }
+body.dock-bottom #stage { align-items: flex-end; }
 
 /* ---------- PILL / ISLAND ---------- */
 #island {

@@ -328,26 +328,24 @@ island.addEventListener("mousedown", (e) => {
 });
 
 // ======================= Tempel ke tepi layar =======================
-// Ukuran pill saat ringkas; lihat "#island.compact" di styles.css.
-// Pill selalu di tengah jendela, jadi letaknya bisa dihitung tanpa mengukur DOM.
-const COMPACT_W = 98, COMPACT_H = 36, PAD_TOP = 10;
-const EDGE = 8;   // jarak akhir pill ke tepi layar (px CSS)
-const SNAP = 56;  // sedekat apa pill harus digeser agar menempel (px CSS)
+// Jendela jauh lebih besar dari pill (ada ruang untuk melebar saat hover dan
+// untuk panel pengaturan). Karena itu yang ditempelkan ke tepi adalah jendela
+// secara utuh, lalu pill digeser ke sisi tempat ia dipasang lewat kelas
+// "dock-*" di body -- supaya pill selalu melebar menjauhi tepi, tidak terpotong.
+const SNAP = 72; // px CSS: sedekat apa jendela dilepas agar dianggap menempel
 
-// Kurung posisi pill ke dalam area kerja, lalu tarik ke tepi terdekat bila sudah dekat.
-// Murni aritmetika: semua satuan piksel fisik kecuali EDGE/SNAP yang dikali dpr.
-function snapPos(left, top, cw, ch, area, dpr) {
+function dockWindow(x, y, w, h, area, dpr) {
   const [ax, ay, aw, ah] = area;
-  const edge = EDGE * dpr, snap = SNAP * dpr;
-  const minX = ax + edge, maxX = ax + aw - cw - edge;
-  const minY = ay + edge, maxY = ay + ah - ch - edge;
-  left = Math.min(Math.max(left, minX), maxX);
-  top = Math.min(Math.max(top, minY), maxY);
-  if (left - minX < snap) left = minX;
-  else if (maxX - left < snap) left = maxX;
-  if (top - minY < snap) top = minY;
-  else if (maxY - top < snap) top = maxY;
-  return { left, top };
+  const snap = SNAP * dpr;
+  const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+  let dockX = "", dockY = "";
+  if (x < ax + snap) { x = ax; dockX = "left"; }
+  else if (x + w > ax + aw - snap) { x = ax + aw - w; dockX = "right"; }
+  else x = clamp(x, ax, ax + aw - w);
+  if (y < ay + snap) y = ay; // atas: tidak perlu kelas, pill memang di atas jendela
+  else if (y + h > ay + ah - snap) { y = ay + ah - h; dockY = "bottom"; }
+  else y = clamp(y, ay, ay + ah - h);
+  return { x, y, dockX, dockY };
 }
 
 async function snapToEdge() {
@@ -356,13 +354,13 @@ async function snapToEdge() {
     if (!area) return;
     const [pos, size] = await Promise.all([win.outerPosition(), win.outerSize()]);
     const dpr = window.devicePixelRatio || 1;
-    const cw = COMPACT_W * dpr, ch = COMPACT_H * dpr;
-    const offX = (size.width - cw) / 2, offY = PAD_TOP * dpr; // pill relatif jendela
-    const p = snapPos(pos.x + offX, pos.y + offY, cw, ch, area, dpr);
-    await win.setPosition(new tauri.window.PhysicalPosition(
-      Math.round(p.left - offX),
-      Math.round(p.top - offY)
-    ));
+    const d = dockWindow(pos.x, pos.y, size.width, size.height, area, dpr);
+    document.body.classList.toggle("dock-left", d.dockX === "left");
+    document.body.classList.toggle("dock-right", d.dockX === "right");
+    document.body.classList.toggle("dock-bottom", d.dockY === "bottom");
+    if (d.x !== pos.x || d.y !== pos.y) {
+      await win.setPosition(new tauri.window.PhysicalPosition(Math.round(d.x), Math.round(d.y)));
+    }
   } catch (e) {}
 }
 
