@@ -31,6 +31,7 @@ selalu di atas, dan menempel di tengah-atas layar. Tema minimalis hitam-putih.
 - Suara "chime" + notifikasi Windows tiap pergantian sesi.
 - Bisa digeser (drag) ke posisi lain.
 - Mode ringkas ala Dynamic Island: saat tidak di-hover hanya maskot + waktu; arahkan kursor untuk kontrol lengkap.
+- **Maskot tomat yang bereaksi pada streak**: wajahnya berganti dari tidur, lesu, tenang, senang, bangga, sampai berbinar di streak 30 hari ke atas.
 
 ## Kontrol
 - ▶ / ❚❚  : mulai / jeda
