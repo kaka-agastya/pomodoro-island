@@ -7,3 +7,6 @@ src-tauri/gen/
 # File tidak terkait proyek
 *.pbix
 .claude/
+
+# Keluaran pemeriksaan visual
+.taste-skill/
