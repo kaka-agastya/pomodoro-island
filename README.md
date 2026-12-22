@@ -59,8 +59,16 @@ npm run build
 
 ## Struktur
 - `src/` : UI (HTML/CSS/JS), dipakai apa adanya oleh Tauri.
+- `src/fonts/` : Poppins (subset latin) yang disertakan agar tetap tampil saat offline.
 - `src-tauri/` : jendela, posisi, notifikasi, single-instance (Rust).
+- `docs/` : gambar untuk README.
 
 ## Catatan
 - Pengaturan durasi tersimpan otomatis (localStorage).
 - Setelah istirahat, sesi fokus berikutnya menunggu kamu menekan ▶.
+
+## Lisensi
+Kode: [MIT](LICENSE).
+
+Font Poppins oleh The Poppins Project Authors, berlisensi
+[SIL Open Font License 1.1](src/fonts/OFL.txt).
