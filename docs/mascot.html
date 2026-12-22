@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Maskot Pomodoro Island</title>
+<style>
+  @font-face{font-family:"Poppins";font-weight:400;src:url("../src/fonts/poppins-400.woff2") format("woff2")}
+  @font-face{font-family:"Poppins";font-weight:600;src:url("../src/fonts/poppins-600.woff2") format("woff2")}
+  @font-face{font-family:"Poppins";font-weight:700;src:url("../src/fonts/poppins-700.woff2") format("woff2")}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Poppins",system-ui,sans-serif;font-weight:600}
+  html,body{background:#111;height:auto;overflow:auto}
+  body{padding:48px;color:#fff}
+  h1{font-size:28px;font-weight:700;margin-bottom:6px}
+  .lede{color:rgba(255,255,255,.55);font-size:14px;margin-bottom:36px;max-width:60ch;font-weight:400}
+  .row{display:grid;grid-template-columns:180px 180px 150px 1fr;align-items:center;gap:20px;
+       padding:18px 0;border-top:1px solid rgba(255,255,255,.1)}
+  .dark,.light{display:flex;align-items:center;justify-content:center;height:150px;border-radius:18px}
+  .dark{background:#000}
+  .light{background:#fff}
+  .light .tomato-body{fill:#000}
+  .light .eye,.light .mouth{stroke:#fff}
+  .light .pupil,.light .grin,.light .spark,.light .cheek{fill:#fff}
+  .real{display:flex;align-items:center;gap:10px}
+  .chip{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#000}
+  .chip.sm{width:30px;height:30px}
+  .meta b{display:block;font-size:15px;font-weight:600}
+  .meta code{font-size:11px;color:rgba(255,255,255,.45)}
+  .meta p{font-size:13px;color:rgba(255,255,255,.6);margin-top:6px;font-weight:400}
+  .eye,.mouth{stroke:#000}.pupil,.grin,.spark{fill:#000}.cheek{fill:#000;opacity:.25}
+  .tomato-body{fill:#fff}
+</style></head><body>
+<h1>Maskot: tomat fokus</h1>
+<p class="lede">Satu badan tomat, wajahnya berganti mengikuti streak. Kolom 1–2 memperlihatkan maskot pada kedua fase (fokus = hitam, istirahat = putih); kolom 3 memperlihatkan ukuran aslinya di dalam pill, 22px dan 15px ringkas.</p>
+
+<div class="row" data-mood="sleep">
+  <div class="dark"><svg viewBox="0 0 24 24" width="120" height="120">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><path class="eye" d="M7.4 11.9 Q9 13.7 10.6 11.9"/><path class="eye" d="M13.4 11.9 Q15 13.7 16.6 11.9"/><path class="mouth" d="M11 15.6 Q12 16.4 13 15.6"/></g></svg></div>
+  <div class="light"><svg viewBox="0 0 24 24" width="120" height="120">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><path class="eye" d="M7.4 11.9 Q9 13.7 10.6 11.9"/><path class="eye" d="M13.4 11.9 Q15 13.7 16.6 11.9"/><path class="mouth" d="M11 15.6 Q12 16.4 13 15.6"/></g></svg></div>
+  <div class="real"><span class="chip"><svg viewBox="0 0 24 24" width="22" height="22">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><path class="eye" d="M7.4 11.9 Q9 13.7 10.6 11.9"/><path class="eye" d="M13.4 11.9 Q15 13.7 16.6 11.9"/><path class="mouth" d="M11 15.6 Q12 16.4 13 15.6"/></g></svg></span><span class="chip sm"><svg viewBox="0 0 24 24" width="15" height="15">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><path class="eye" d="M7.4 11.9 Q9 13.7 10.6 11.9"/><path class="eye" d="M13.4 11.9 Q15 13.7 16.6 11.9"/><path class="mouth" d="M11 15.6 Q12 16.4 13 15.6"/></g></svg></span></div>
+  <div class="meta"><b>Streak 0 — belum pernah fokus</b><code>sleep</code><p>Tidur. Menunggu sesi pertama.</p></div>
+</div>
+<div class="row" data-mood="sad">
+  <div class="dark"><svg viewBox="0 0 24 24" width="120" height="120">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><circle class="pupil" cx="8.6" cy="12.1" r="1.15"/><circle class="pupil" cx="15.4" cy="12.1" r="1.15"/><path class="mouth" d="M10.2 16.5 Q12 14.8 13.8 16.5"/></g></svg></div>
+  <div class="light"><svg viewBox="0 0 24 24" width="120" height="120">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><circle class="pupil" cx="8.6" cy="12.1" r="1.15"/><circle class="pupil" cx="15.4" cy="12.1" r="1.15"/><path class="mouth" d="M10.2 16.5 Q12 14.8 13.8 16.5"/></g></svg></div>
+  <div class="real"><span class="chip"><svg viewBox="0 0 24 24" width="22" height="22">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><circle class="pupil" cx="8.6" cy="12.1" r="1.15"/><circle class="pupil" cx="15.4" cy="12.1" r="1.15"/><path class="mouth" d="M10.2 16.5 Q12 14.8 13.8 16.5"/></g></svg></span><span class="chip sm"><svg viewBox="0 0 24 24" width="15" height="15">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><circle class="pupil" cx="8.6" cy="12.1" r="1.15"/><circle class="pupil" cx="15.4" cy="12.1" r="1.15"/><path class="mouth" d="M10.2 16.5 Q12 14.8 13.8 16.5"/></g></svg></span></div>
+  <div class="meta"><b>Streak putus (0 hari, ada riwayat)</b><code>sad</code><p>Lesu. Satu sesi cukup untuk mulai lagi.</p></div>
+</div>
+<div class="row" data-mood="calm">
+  <div class="dark"><svg viewBox="0 0 24 24" width="120" height="120">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><circle class="pupil" cx="8.6" cy="12.1" r="1.15"/><circle class="pupil" cx="15.4" cy="12.1" r="1.15"/><path class="mouth" d="M10.4 15.4 Q12 16.9 13.6 15.4"/></g></svg></div>
+  <div class="light"><svg viewBox="0 0 24 24" width="120" height="120">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><circle class="pupil" cx="8.6" cy="12.1" r="1.15"/><circle class="pupil" cx="15.4" cy="12.1" r="1.15"/><path class="mouth" d="M10.4 15.4 Q12 16.9 13.6 15.4"/></g></svg></div>
+  <div class="real"><span class="chip"><svg viewBox="0 0 24 24" width="22" height="22">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><circle class="pupil" cx="8.6" cy="12.1" r="1.15"/><circle class="pupil" cx="15.4" cy="12.1" r="1.15"/><path class="mouth" d="M10.4 15.4 Q12 16.9 13.6 15.4"/></g></svg></span><span class="chip sm"><svg viewBox="0 0 24 24" width="15" height="15">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><circle class="pupil" cx="8.6" cy="12.1" r="1.15"/><circle class="pupil" cx="15.4" cy="12.1" r="1.15"/><path class="mouth" d="M10.4 15.4 Q12 16.9 13.6 15.4"/></g></svg></span></div>
+  <div class="meta"><b>Streak 1–2 hari</b><code>calm</code><p>Tenang. Senyum tipis, garis tipis.</p></div>
+</div>
+<div class="row" data-mood="happy">
+  <div class="dark"><svg viewBox="0 0 24 24" width="120" height="120">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><circle class="pupil" cx="8.6" cy="12.1" r="1.15"/><circle class="pupil" cx="15.4" cy="12.1" r="1.15"/><path class="grin" d="M10 15.3 Q12 17.5 14 15.3Z"/></g></svg></div>
+  <div class="light"><svg viewBox="0 0 24 24" width="120" height="120">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><circle class="pupil" cx="8.6" cy="12.1" r="1.15"/><circle class="pupil" cx="15.4" cy="12.1" r="1.15"/><path class="grin" d="M10 15.3 Q12 17.5 14 15.3Z"/></g></svg></div>
+  <div class="real"><span class="chip"><svg viewBox="0 0 24 24" width="22" height="22">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><circle class="pupil" cx="8.6" cy="12.1" r="1.15"/><circle class="pupil" cx="15.4" cy="12.1" r="1.15"/><path class="grin" d="M10 15.3 Q12 17.5 14 15.3Z"/></g></svg></span><span class="chip sm"><svg viewBox="0 0 24 24" width="15" height="15">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><circle class="pupil" cx="8.6" cy="12.1" r="1.15"/><circle class="pupil" cx="15.4" cy="12.1" r="1.15"/><path class="grin" d="M10 15.3 Q12 17.5 14 15.3Z"/></g></svg></span></div>
+  <div class="meta"><b>Streak 3–6 hari</b><code>happy</code><p>Senyum terisi. Beda berat tinta dari tingkat sebelumnya.</p></div>
+</div>
+<div class="row" data-mood="proud">
+  <div class="dark"><svg viewBox="0 0 24 24" width="120" height="120">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><path class="eye" d="M7.4 12.9 Q9 11.1 10.6 12.9"/><path class="eye" d="M13.4 12.9 Q15 11.1 16.6 12.9"/><path class="grin" d="M9.4 15.1 Q12 18 14.6 15.1Z"/></g></svg></div>
+  <div class="light"><svg viewBox="0 0 24 24" width="120" height="120">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><path class="eye" d="M7.4 12.9 Q9 11.1 10.6 12.9"/><path class="eye" d="M13.4 12.9 Q15 11.1 16.6 12.9"/><path class="grin" d="M9.4 15.1 Q12 18 14.6 15.1Z"/></g></svg></div>
+  <div class="real"><span class="chip"><svg viewBox="0 0 24 24" width="22" height="22">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><path class="eye" d="M7.4 12.9 Q9 11.1 10.6 12.9"/><path class="eye" d="M13.4 12.9 Q15 11.1 16.6 12.9"/><path class="grin" d="M9.4 15.1 Q12 18 14.6 15.1Z"/></g></svg></span><span class="chip sm"><svg viewBox="0 0 24 24" width="15" height="15">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><path class="eye" d="M7.4 12.9 Q9 11.1 10.6 12.9"/><path class="eye" d="M13.4 12.9 Q15 11.1 16.6 12.9"/><path class="grin" d="M9.4 15.1 Q12 18 14.6 15.1Z"/></g></svg></span></div>
+  <div class="meta"><b>Streak 7–29 hari</b><code>proud</code><p>Bangga. Mata menyipit, senyum melebar.</p></div>
+</div>
+<div class="row" data-mood="legend">
+  <div class="dark"><svg viewBox="0 0 24 24" width="120" height="120">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><path class="spark" d="M8.6 9.8 Q8.6 12.1 6.3 12.1 Q8.6 12.1 8.6 14.4 Q8.6 12.1 10.899999999999999 12.1 Q8.6 12.1 8.6 9.8Z"/><path class="spark" d="M15.4 9.8 Q15.4 12.1 13.100000000000001 12.1 Q15.4 12.1 15.4 14.4 Q15.4 12.1 17.7 12.1 Q15.4 12.1 15.4 9.8Z"/><path class="grin" d="M8.9 15 Q12 18.6 15.1 15Z"/></g></svg></div>
+  <div class="light"><svg viewBox="0 0 24 24" width="120" height="120">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><path class="spark" d="M8.6 9.8 Q8.6 12.1 6.3 12.1 Q8.6 12.1 8.6 14.4 Q8.6 12.1 10.899999999999999 12.1 Q8.6 12.1 8.6 9.8Z"/><path class="spark" d="M15.4 9.8 Q15.4 12.1 13.100000000000001 12.1 Q15.4 12.1 15.4 14.4 Q15.4 12.1 17.7 12.1 Q15.4 12.1 15.4 9.8Z"/><path class="grin" d="M8.9 15 Q12 18.6 15.1 15Z"/></g></svg></div>
+  <div class="real"><span class="chip"><svg viewBox="0 0 24 24" width="22" height="22">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><path class="spark" d="M8.6 9.8 Q8.6 12.1 6.3 12.1 Q8.6 12.1 8.6 14.4 Q8.6 12.1 10.899999999999999 12.1 Q8.6 12.1 8.6 9.8Z"/><path class="spark" d="M15.4 9.8 Q15.4 12.1 13.100000000000001 12.1 Q15.4 12.1 15.4 14.4 Q15.4 12.1 17.7 12.1 Q15.4 12.1 15.4 9.8Z"/><path class="grin" d="M8.9 15 Q12 18.6 15.1 15Z"/></g></svg></span><span class="chip sm"><svg viewBox="0 0 24 24" width="15" height="15">
+  <path class="tomato-body" d="M5.6 7 Q8.8 4.4 12 6.9 Q15.2 4.4 18.4 7 Q15.2 9.2 12 7.8 Q8.8 9.2 5.6 7Z"/><circle class="tomato-body" cx="12" cy="14.3" r="7.3"/><g transform="translate(0 1.2)"><path class="spark" d="M8.6 9.8 Q8.6 12.1 6.3 12.1 Q8.6 12.1 8.6 14.4 Q8.6 12.1 10.899999999999999 12.1 Q8.6 12.1 8.6 9.8Z"/><path class="spark" d="M15.4 9.8 Q15.4 12.1 13.100000000000001 12.1 Q15.4 12.1 15.4 14.4 Q15.4 12.1 17.7 12.1 Q15.4 12.1 15.4 9.8Z"/><path class="grin" d="M8.9 15 Q12 18.6 15.1 15Z"/></g></svg></span></div>
+  <div class="meta"><b>Streak 30+ hari</b><code>legend</code><p>Mata berbinar, senyum terlebar. Goyangannya ikut lebih cepat.</p></div>
+</div>
+</body></html>
