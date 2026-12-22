@@ -132,14 +132,14 @@ body.dock-bottom #stage { align-items: flex-end; }
   padding: 0 12px 0 5px;
 }
 #island.compact .ring { width: 26px; height: 26px; }
-#island.compact .yolk svg { width: 15px; height: 15px; }
+#island.compact .tomato svg { width: 15px; height: 15px; }
 /* angka Segoe UI duduk ~1px di bawah tengah kotak barisnya; geser agar sejajar maskot */
 #island.compact .time { font-size: 16px; transform: translateY(-1px); }
 #island.compact .label { max-height: 0; opacity: 0; }
 #island.compact .dots { height: 0; margin-top: 0; opacity: 0; }
 #island.compact .controls { max-width: 0; margin-left: -8px; opacity: 0; overflow: hidden; pointer-events: none; } /* -8px: batalkan gap flex */
 
-/* ---------- CINCIN + MASKOT TELUR ---------- */
+/* ---------- CINCIN + MASKOT TOMAT ---------- */
 .ring {
   position: relative;
   width: 40px;
@@ -148,7 +148,7 @@ body.dock-bottom #stage { align-items: flex-end; }
   transition: width .45s ease, height .45s ease;
 }
 .ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.yolk svg { width: 22px; height: 22px; transition: width .45s ease, height .45s ease; }
+.tomato svg { width: 22px; height: 22px; transition: width .45s ease, height .45s ease; }
 .ring-bg { fill: none; stroke: var(--ring-track); stroke-width: 3; }
 .ring-fg {
   fill: none;
@@ -159,25 +159,27 @@ body.dock-bottom #stage { align-items: flex-end; }
   stroke-dashoffset: 94.25;
   transition: stroke-dashoffset .3s linear, stroke .5s ease;
 }
-.yolk {
+.tomato {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.yolk-body {
+.tomato-body {
   fill: var(--accent);
   transition: fill .5s ease;
 }
 .eye, .mouth {
   fill: none;
   stroke: var(--eye);
-  stroke-width: 1.1;
+  stroke-width: 1.4; /* maskot tampil 15-22px: di bawah ini garisnya hilang */
   stroke-linecap: round;
 }
-.cheek { fill: var(--eye); opacity: .25; }
-#island[data-state="running"] .yolk { animation: bob 2.4s ease-in-out infinite; }
+.pupil, .grin, .spark { fill: var(--eye); stroke: none; }
+#island[data-state="running"] .tomato { animation: bob 2.4s ease-in-out infinite; }
+/* streak panjang = maskot lebih bersemangat */
+#island[data-mood="legend"][data-state="running"] .tomato { animation-duration: 1.4s; }
 @keyframes bob {
   0%, 100% { transform: translateY(0) rotate(0); }
   50% { transform: translateY(1.5px) rotate(-3deg); }

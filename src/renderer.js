@@ -10,6 +10,7 @@ const labelEl  = document.getElementById("label");
 const timeEl   = document.getElementById("time");
 const dotsEl   = document.getElementById("dots");
 const ringFg   = document.querySelector(".ring-fg");
+const faceEl   = document.getElementById("face");
 const toggleBtn= document.getElementById("toggle");
 const toggleIc = document.getElementById("toggle-icon");
 const resetBtn = document.getElementById("reset");
@@ -64,6 +65,7 @@ function recordFocus(minutes) {
   d.s++;
   d.m += minutes;
   try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) {}
+  updateMood();
 }
 
 // Streak = hari berturut-turut dengan >= 1 sesi fokus. Hari ini belum ada sesi tidak memutus streak.
@@ -83,6 +85,34 @@ function streaks(days, today) {
 }
 
 const fmtMin = (m) => (m < 60 ? m + " mnt" : Math.floor(m / 60) + "j " + (m % 60) + "m");
+
+// ======================= Maskot: ekspresi ikut streak =======================
+// viewBox 24x24 pada telur (badan: cx 12, cy 13). Di dalam pill maskot hanya
+// 15-22px, jadi tiap tingkat dibedakan oleh berat tinta -- bukan lengkung halus:
+// makin panjang streak, makin banyak "isi" pada wajah.
+const EYES_DOT   = '<circle class="pupil" cx="8.6" cy="12.1" r="1.15"/><circle class="pupil" cx="15.4" cy="12.1" r="1.15"/>';
+const EYES_SHUT  = '<path class="eye" d="M7.4 11.9 Q9 13.7 10.6 11.9"/><path class="eye" d="M13.4 11.9 Q15 13.7 16.6 11.9"/>';
+const EYES_ARCH  = '<path class="eye" d="M7.4 12.9 Q9 11.1 10.6 12.9"/><path class="eye" d="M13.4 12.9 Q15 11.1 16.6 12.9"/>';
+const sparkEye = (x) =>
+  `<path class="spark" d="M${x} 9.8 Q${x} 12.1 ${x - 2.3} 12.1 Q${x} 12.1 ${x} 14.4 Q${x} 12.1 ${x + 2.3} 12.1 Q${x} 12.1 ${x} 9.8Z"/>`;
+
+// Diurutkan dari streak tertinggi; dipilih dengan find() pertama yang cocok.
+const MOODS = [
+  { name: "legend", min: 30, face: sparkEye(8.6) + sparkEye(15.4) + '<path class="grin" d="M8.9 15 Q12 18.6 15.1 15Z"/>' },
+  { name: "proud",  min: 7,  face: EYES_ARCH + '<path class="grin" d="M9.4 15.1 Q12 18 14.6 15.1Z"/>' },
+  { name: "happy",  min: 3,  face: EYES_DOT + '<path class="grin" d="M10 15.3 Q12 17.5 14 15.3Z"/>' },
+  { name: "calm",   min: 1,  face: EYES_DOT + '<path class="mouth" d="M10.4 15.4 Q12 16.9 13.6 15.4"/>' },
+  { name: "sad",    min: 0,  face: EYES_DOT + '<path class="mouth" d="M10.2 16.5 Q12 14.8 13.8 16.5"/>' },
+];
+// Belum pernah fokus sama sekali: maskot masih tidur, bukan sedih.
+const MOOD_SLEEP = { name: "sleep", face: EYES_SHUT + '<path class="mouth" d="M11 15.6 Q12 16.4 13 15.6"/>' };
+
+function updateMood() {
+  const cur = streaks(stats, new Date()).cur;
+  const m = Object.keys(stats).length === 0 ? MOOD_SLEEP : MOODS.find((x) => cur >= x.min);
+  faceEl.innerHTML = m.face;
+  island.dataset.mood = m.name;
+}
 
 // ======================= Timer =======================
 function phaseSeconds(p) {
@@ -395,3 +425,4 @@ closeBtn.addEventListener("click", () => { if (win) win.destroy(); });
 
 // ======================= Init =======================
 setPhase("focus", false);
+updateMood();
